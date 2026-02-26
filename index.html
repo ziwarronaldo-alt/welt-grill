@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welt Grill Stotzheim – Speisekarte</title>
+  <meta name="description" content="Welt Grill Stotzheim – Speisekarte, Öffnungszeiten, Kontakt. Döner, Pizza, Schnitzel, Grill, Nudeln, Salate & mehr." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131a;
+      --muted:#a7adbd;
+      --text:#f3f5ff;
+      --brand:#ff7a00;
+      --brand2:#ff2a2a;
+      --line:#1d2130;
+      --good:#2dd4bf;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+    .hero{
+      position:relative; overflow:hidden;
+      background:
+        radial-gradient(800px 500px at 20% 10%, rgba(255,122,0,.22), transparent 60%),
+        radial-gradient(700px 500px at 90% 30%, rgba(255,42,42,.18), transparent 60%),
+        linear-gradient(180deg, #0b0c10 0%, #07070a 100%);
+      padding:44px 0 22px;
+      border-bottom:1px solid var(--line);
+    }
+    .heroTop{
+      display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brandBox{
+      display:flex; gap:14px; align-items:center;
+      padding:14px 16px; border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border-radius:18px;
+    }
+    .logo{
+      width:54px;height:54px;border-radius:16px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      display:grid;place-items:center;font-weight:800;
+      box-shadow:0 14px 40px rgba(0,0,0,.35);
+    }
+    .hero h1{margin:0;font-size:28px;letter-spacing:-0.02em}
+    .hero p{margin:6px 0 0;color:var(--muted)}
+    .ctaRow{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:11px 14px; border-radius:14px; text-decoration:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      transition:.18s ease;
+      font-weight:600;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,122,0,.5)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      border:none;
+      box-shadow:0 14px 40px rgba(255,122,0,.12);
+    }
+    .pillRow{
+      margin-top:16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      padding:8px 10px;
+      border-radius:999px;
+      display:flex; gap:8px; align-items:center;
+    }
+
+    /* Sticky menu bar */
+    .sticky{
+      position:sticky; top:0; z-index:50;
+      background:rgba(11,12,16,.85);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .stickyInner{
+      padding:10px 0;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .search{
+      flex:1; min-width:220px;
+      display:flex; align-items:center; gap:10px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .search input{
+      width:100%; border:none; outline:none; background:transparent; color:var(--text);
+      font-size:14px;
+    }
+    .cats{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      text-decoration:none;
+      font-size:13px;
+      padding:9px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:var(--muted);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .chip:hover{color:var(--text); border-color:rgba(255,122,0,.5)}
+    .section{padding:26px 0}
+    .h2{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin:0 0 14px;
+    }
+    .h2 h2{margin:0;font-size:20px;letter-spacing:-0.01em}
+    .h2 .sub{color:var(--muted);font-size:13px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    .item{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border-radius:16px;
+      padding:12px 12px;
+      display:grid;
+      grid-template-columns: 62px 1fr auto;
+      gap:12px;
+      align-items:center;
+    }
+    .nr{
+      width:62px;
+      color:rgba(255,255,255,.85);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:.02em;
+      display:flex; align-items:center; justify-content:center;
+      border-radius:14px;
+      background:rgba(255,122,0,.12);
+      border:1px solid rgba(255,122,0,.25);
+      height:44px;
+    }
+    .name{font-weight:700}
+    .desc{color:var(--muted); font-size:13px; margin-top:3px}
+    .price{
+      font-weight:800;
+      font-size:14px;
+      color:var(--brand);
+      white-space:nowrap;
+      padding-left:10px;
+    }
+    .priceTwo{
+      display:flex; flex-direction:column; align-items:flex-end; gap:6px;
+      font-weight:800; color:var(--brand);
+      white-space:nowrap;
+      padding-left:10px;
+      font-size:14px;
+    }
+    .priceTwo span{color:var(--muted); font-weight:600; font-size:12px}
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      border:1px dashed rgba(255,255,255,.15);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.02);
+    }
+
+    .contactCard{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    }
+    .contactGrid{
+      display:grid; gap:12px;
+      grid-template-columns:1fr;
+    }
+    .kv{color:var(--muted); font-size:13px}
+    .big{font-size:15px; font-weight:700; color:var(--text); margin-top:2px}
+    iframe{width:100%; height:360px; border:0; border-radius:16px; margin-top:12px}
+
+    .fixedBtns{
+      position:fixed; right:14px; bottom:14px; z-index:100;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .float{
+      text-decoration:none;
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(17,19,26,.85);
+      backdrop-filter: blur(10px);
+      box-shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    .float.wa{border-color:rgba(45,212,191,.25)}
+    .float.call{border-color:rgba(255,122,0,.25)}
+    .float small{font-weight:600;color:var(--muted)}
+    footer{
+      border-top:1px solid var(--line);
+      padding:22px 0 90px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media(min-width:860px){
+      .grid{grid-template-columns: 1fr 1fr}
+      .contactGrid{grid-template-columns:1.2fr .8fr}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="heroTop">
+        <div class="brandBox">
+          <div class="logo">WG</div>
+          <div>
+            <h1>Welt Grill Stotzheim</h1>
+            <p>Premium Imbiss • Speisekarte • Lieferung & Abholung</p>
+          </div>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#karte">📋 Speisekarte</a>
+          <a class="btn" href="tel:022517849883">📞 02251 / 784 9883</a>
+          <a class="btn" href="https://wa.me/4915739312405">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="pillRow">
+        <div class="pill">📍 <span>Stotzheimer Straße 46 • 53881 Euskirchen</span></div>
+        <div class="pill">🕒 <span>Di–Do 11–21 • Fr–Sa 11–22 • So/Feiertag 12–21 • <b>Mo Ruhetag</b></span></div>
+        <div class="pill">✅ <span>Alle Preise wie auf der Karte</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky" id="karte">
+    <div class="wrap">
+      <div class="stickyInner">
+        <div class="search">
+          🔎 <input id="q" type="text" placeholder="Suchen… (z.B. Döner, Pizza, Schnitzel, Salat)" />
+        </div>
+        <div class="cats">
+          <a class="chip" href="#doener">Döner</a>
+          <a class="chip" href="#tuerkisch">Türkisch</a>
+          <a class="chip" href="#pizza">Pizza</a>
+          <a class="chip" href="#schnitzel">Schnitzel</a>
+          <a class="chip" href="#grill">Grill</a>
+          <a class="chip" href="#schueler">Schüler-Menüs</a>
+          <a class="chip" href="#snacks">Snacks</a>
+          <a class="chip" href="#nudeln">Nudeln</a>
+          <a class="chip" href="#beilagen">Beilagen</a>
+          <a class="chip" href="#saucen">Saucen</a>
+          <a class="chip" href="#salate">Salate</a>
+          <a class="chip" href="#getraenke">Getränke</a>
+          <a class="chip" href="#kontakt">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÖNER -->
+  <section class="section" id="doener">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Drehspieß (Döner)</h2>
+        <div class="sub"></div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="01 döner klein fladenbrot dönnerfleisch tsatsiki salat 6,50">
+          <div class="nr">01</div>
+          <div>
+            <div class="name">Döner, klein</div>
+            <div class="desc">mit Fladenbrot, Dönerfleisch, Tsatsiki und Salat</div>
+          </div>
+          <div class="price">6,50 €</div>
+        </div>
+
+        <div class="item" data-text="02 döner groß 9,00">
+          <div class="nr">02</div>
+          <div><div class="name">Döner, groß</div></div>
+          <div class="price">9,00 €</div>
+        </div>
+
+        <div class="item" data-text="03 dürüm döner 7,50">
+          <div class="nr">03</div>
+          <div>
+            <div class="name">Dürüm Döner</div>
+            <div class="desc">mit Dönerfleisch, Tsatsiki, Salat eingerollt in Blätterteig</div>
+          </div>
+          <div class="price">7,50 €</div>
+        </div>
+
+        <div class="item" data-text="04 dönerteller salat tsatsiki 11,40">
+          <div class="nr">04</div>
+          <div><div class="name">Dönerteller</div><div class="desc">mit Salat und Tsatsiki</div></div>
+          <div class="price">11,40 €</div>
+        </div>
+
+        <div class="item" data-text="05 dönerteller pommes tsatsiki 11,40">
+          <div class="nr">05</div>
+          <div><div class="name">Dönerteller</div><div class="desc">mit Pommes und Tsatsiki</div></div>
+          <div class="price">11,40 €</div>
+        </div>
+
+        <div class="item" data-text="06 dönerteller dönnerfleisch pommes reis salat tsatsiki 12,90">
+          <div class="nr">06</div>
+          <div><div class="name">Dönerteller</div><div class="desc">mit Dönerfleisch, Pommes oder Reis, Salat und Tsatsiki</div></div>
+          <div class="price">12,90 €</div>
+        </div>
+
+        <div class="item" data-text="07 kinderteller dönnerfleisch pommes reis salat tsatsiki 9,00">
+          <div class="nr">07</div>
+          <div><div class="name">Kinderteller</div><div class="desc">mit Dönerfleisch, Pommes oder Reis, Salat und Tsatsiki</div></div>
+          <div class="price">9,00 €</div>
+        </div>
+
+        <div class="item" data-text="08 döner überbacken käse salat pommes 12,50">
+          <div class="nr">08</div>
+          <div><div class="name">Döner überbacken</div><div class="desc">mit Dönerfleisch und Käse überbacken, Salat u. Pommes</div></div>
+          <div class="price">12,50 €</div>
+        </div>
+
+        <div class="item" data-text="09 döner hawaii ananas käse salat pommes 12,50">
+          <div class="nr">09</div>
+          <div><div class="name">Döner Hawaii</div><div class="desc">mit Dönerfleisch, Ananas und Käse überbacken, Salat u. Pommes</div></div>
+          <div class="price">12,50 €</div>
+        </div>
+
+        <div class="item" data-text="10 dönertasche vegetarisch fladenbrot tsatsiki salat weisskäse 6,00">
+          <div class="nr">10</div>
+          <div><div class="name">Dönertasche, vegetarisch</div><div class="desc">mit Fladenbrot, Tsatsiki, Salat und Weisskäse</div></div>
+          <div class="price">6,00 €</div>
+        </div>
+
+        <div class="item" data-text="12 lahmacun salat tsatsiki 7,00">
+          <div class="nr">12</div>
+          <div><div class="name">Lahmacun</div><div class="desc">mit Salat und Tsatsiki</div></div>
+          <div class="price">7,00 €</div>
+        </div>
+
+        <div class="item" data-text="13 lahmacun dönnerfleisch salat tsatsiki 8,50">
+          <div class="nr">13</div>
+          <div><div class="name">Lahmacun</div><div class="desc">mit Dönerfleisch, Salat und Tsatsiki</div></div>
+          <div class="price">8,50 €</div>
+        </div>
+      </div>
+
+      <div class="note">
+        Hinweis: Auf deinem Foto fehlt Position <b>11</b> (und ggf. 14–17). Wenn du mir den Teil noch einmal als Foto schickst, setze ich es sofort 1:1 rein.
+      </div>
+    </div>
+  </section>
+
+  <!-- TÜRKISCH -->
+  <section class="section" id="tuerkisch">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Türkische Spezialitäten</h2>
+        <div class="sub">wie auf der Karte</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="18 adana köfte 8 frikadellen salat pommes reis 15,00">
+          <div class="nr">18</div>
+          <div><div class="name">Adana Köfte</div><div class="desc">8 Frikadellen mit Salat, Pommes oder Reis</div></div>
+          <div class="price">15,00 €</div>
+        </div>
+
+        <div class="item" data-text="19 hähnchen-spieß salat pommes reis 15,50">
+          <div class="nr">19</div>
+          <div><div class="name">Hähnchen-Spieß</div><div class="desc">mit Salat, Pommes oder Reis</div></div>
+          <div class="price">15,50 €</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIZZA -->
+  <section class="section" id="pizza">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Pizzen</h2>
+        <div class="sub">klein / groß • jede weitere Zutat + 0,70 €</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="22 margherita tomatensauce käse klein 7,00 groß 8,50">
+          <div class="nr">22</div>
+          <div><div class="name">Margherita</div><div class="desc">Tomatens. u. Käse</div></div>
+          <div class="priceTwo"><div>7,00 €</div><span>klein</span><div>8,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="23 salami klein 7,80 groß 9,40">
+          <div class="nr">23</div>
+          <div><div class="name">Salami</div></div>
+          <div class="priceTwo"><div>7,80 €</div><span>klein</span><div>9,40 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="24 pizza schinken klein 7,80 groß 9,40">
+          <div class="nr">24</div>
+          <div><div class="name">Pizza Schinken</div></div>
+          <div class="priceTwo"><div>7,80 €</div><span>klein</span><div>9,40 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="25 funghi champignons klein 7,80 groß 9,40">
+          <div class="nr">25</div>
+          <div><div class="name">Funghi</div><div class="desc">mit Champignons</div></div>
+          <div class="priceTwo"><div>7,80 €</div><span>klein</span><div>9,40 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="26 paprika klein 7,80 groß 9,40">
+          <div class="nr">26</div>
+          <div><div class="name">Paprika</div></div>
+          <div class="priceTwo"><div>7,80 €</div><span>klein</span><div>9,40 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="27 tonno thunfisch klein 7,80 groß 9,40">
+          <div class="nr">27</div>
+          <div><div class="name">Tonno</div><div class="desc">mit Thunfisch</div></div>
+          <div class="priceTwo"><div>7,80 €</div><span>klein</span><div>9,40 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="28 roma schinken champignons klein 8,00 groß 10,00">
+          <div class="nr">28</div>
+          <div><div class="name">Roma</div><div class="desc">mit Schinken und Champ.</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="29 toscana schinken salami klein 8,00 groß 10,00">
+          <div class="nr">29</div>
+          <div><div class="name">Toscana</div><div class="desc">mit Schinken und Salami</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="30 sizilia thunfisch zwiebeln klein 8,00 groß 10,00">
+          <div class="nr">30</div>
+          <div><div class="name">Sizilia</div><div class="desc">mit Thunfisch und Zwiebeln</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="31 hawaii schinken ananas klein 8,00 groß 10,00">
+          <div class="nr">31</div>
+          <div><div class="name">Hawaii</div><div class="desc">mit Schinken und Ananas</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="32 fantasia nach wunsch 4 sorten auswahl klein 9,00 groß 11,50">
+          <div class="nr">32</div>
+          <div><div class="name">Fantasia</div><div class="desc">nach Wunsch 4 Sorten z. Auswahl (bitte beim Service nachfragen)</div></div>
+          <div class="priceTwo"><div>9,00 €</div><span>klein</span><div>11,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="33 diavalo salami peperoni scharf klein 8,00 groß 10,50">
+          <div class="nr">33</div>
+          <div><div class="name">Diavalo</div><div class="desc">Salami, Peperoni, scharf</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="34 italia paprika zwiebeln spinat klein 8,00 groß 10,50">
+          <div class="nr">34</div>
+          <div><div class="name">Italia</div><div class="desc">Paprika, Zwiebeln, Spinat</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="35 mista champignons thunfisch klein 8,00 groß 10,50">
+          <div class="nr">35</div>
+          <div><div class="name">Mista</div><div class="desc">mit Champ. und Thunfisch</div></div>
+          <div class="priceTwo"><div>8,00 €</div><span>klein</span><div>10,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="36 vegetarita spinat broccoli paprika knoblauch klein 8,30 groß 11,00">
+          <div class="nr">36</div>
+          <div><div class="name">Vegetarita</div><div class="desc">mit Spinat, Broccoli, Paprika und Knoblauch</div></div>
+          <div class="priceTwo"><div>8,30 €</div><span>klein</span><div>11,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="37 calzone schinken champignons thunfisch spinat klein 9,00 groß 12,00">
+          <div class="nr">37</div>
+          <div><div class="name">Calzone</div><div class="desc">mit Schinken, Champ., Thunfisch und Spinat</div></div>
+          <div class="priceTwo"><div>9,00 €</div><span>klein</span><div>12,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="38 döner calzone dönerfleisch zwiebeln peperoni klein 9,00 groß 12,00">
+          <div class="nr">38</div>
+          <div><div class="name">Döner Calzone</div><div class="desc">gefüllt m. Dönerfleisch, Zwiebeln und Peperoni</div></div>
+          <div class="priceTwo"><div>9,00 €</div><span>klein</span><div>12,00 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="39 dimitra frischer paprika schinken zwiebeln klein 8,30 groß 10,50">
+          <div class="nr">39</div>
+          <div><div class="name">Dimitra</div><div class="desc">frischer Paprika, Schinken und Zwiebeln</div></div>
+          <div class="priceTwo"><div>8,30 €</div><span>klein</span><div>10,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="202 pizza mit meeresfrüchten klein 8,50 groß 11,50">
+          <div class="nr">202</div>
+          <div><div class="name">Pizza mit Meeresfrüchten</div></div>
+          <div class="priceTwo"><div>8,50 €</div><span>klein</span><div>11,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="203 family pizza 60x40 margherita ab 25,00 jede zutat 5,00">
+          <div class="nr">203</div>
+          <div><div class="name">Family Pizza</div><div class="desc">60 × 40 cm, Margherita – jede Zutat (bitte beim Service nachfragen)</div></div>
+          <div class="price">ab 25,00 €</div>
+        </div>
+
+        <div class="item" data-text="204 pizza evlo dönerfleisch holland zwiebeln klein 8,50 groß 11,50">
+          <div class="nr">204</div>
+          <div><div class="name">Pizza Evlo</div><div class="desc">Dönerfleisch, holländ., Zwiebeln</div></div>
+          <div class="priceTwo"><div>8,50 €</div><span>klein</span><div>11,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="206 pizza sanapi salami dönerfleisch peperoni klein 8,30 groß 10,50">
+          <div class="nr">206</div>
+          <div><div class="name">Pizza Sanapi</div><div class="desc">Salami, Dönerfleisch, Peperoni</div></div>
+          <div class="priceTwo"><div>8,30 €</div><span>klein</span><div>10,50 €</div><span>groß</span></div>
+        </div>
+      </div>
+
+      <div class="note">
+        Bei Family Pizza (203): Auf der Karte steht „ab 25,00 €“ — und „jede Zutat 5,00 €“. Wenn du willst, schreibe ich „jede Zutat: 5,00 €“ sichtbar dazu.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHNITZEL -->
+  <section class="section" id="schnitzel">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Schnitzel</h2>
+        <div class="sub">(Alle Schnitzel mit Pommes und Salat)</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="40 schnitzel wiener art 12,00"><div class="nr">40</div><div class="name">Schnitzel Wiener Art</div><div class="price">12,00 €</div></div>
+        <div class="item" data-text="41 zigeunerschnitzel 13,50"><div class="nr">41</div><div class="name">Zigeunerschnitzel</div><div class="price">13,50 €</div></div>
+        <div class="item" data-text="42 jägerschnitzel 13,50"><div class="nr">42</div><div class="name">Jägerschnitzel</div><div class="price">13,50 €</div></div>
+        <div class="item" data-text="43 pilzrahmschnitzel 13,50"><div class="nr">43</div><div class="name">Pilzrahmschnitzel</div><div class="price">13,50 €</div></div>
+        <div class="item" data-text="47 schnitzel sauce hollandaise 13,50"><div class="nr">47</div><div class="name">Schnitzel, Sauce Hollandaise</div><div class="price">13,50 €</div></div>
+
+        <div class="item" data-text="50 bauernschnitzel 2 speck zwiebeln 14,00"><div class="nr">50</div><div><div class="name">Bauernschnitzel</div><div class="desc">2 Speck, Zwiebeln</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="51 hawaiischnitzel käse überbacken 14,00"><div class="nr">51</div><div><div class="name">Hawaiischnitzel</div><div class="desc">Käse überbacken</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="52 kräuterschnitzel zwiebeln kräuterbutter 14,00"><div class="nr">52</div><div><div class="name">Kräuterschnitzel</div><div class="desc">mit Zwiebeln und Kräuterbutter</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="53 schlemmerschnitzel ananas sauce hollandaise 14,00"><div class="nr">53</div><div><div class="name">Schlemmerschnitzel</div><div class="desc">mit Ananas, Sauce Hollandaise</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="54 floridaschnitzel 2 pfirsiche sauce hollandaise 14,00"><div class="nr">54</div><div><div class="name">Floridaschnitzel</div><div class="desc">2 Pfirsiche, Sauce Hollandaise</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="55 pfefferrahmschnitzel 14,00"><div class="nr">55</div><div class="name">Pfefferrahmschnitzel</div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="56 stotzheim schnitzel spargel schinken sauce hollandaise 15,00"><div class="nr">56</div><div><div class="name">Stotzheim Schnitzel</div><div class="desc">Spargel, Schinken und Sauce Hollandaise</div></div><div class="price">15,00 €</div></div>
+        <div class="item" data-text="58 zwiebelschnitzel 13,50"><div class="nr">58</div><div class="name">Zwiebelschnitzel</div><div class="price">13,50 €</div></div>
+        <div class="item" data-text="59 mailänder schnitzel tomatenscheiben käse überbacken 14,00"><div class="nr">59</div><div><div class="name">Mailänder Schnitzel</div><div class="desc">Tomatenscheiben, mit Käse überbacken</div></div><div class="price">14,00 €</div></div>
+        <div class="item" data-text="119 champignons schnitzel frische champ sauce hollandaise 15,00"><div class="nr">119</div><div><div class="name">Champignons Schnitzel</div><div class="desc">frische Champ., Sauce Hollandaise</div></div><div class="price">15,00 €</div></div>
+        <div class="item" data-text="120 zwiebel-champ-schnitzel frische champ frische zwiebeln 15,00"><div class="nr">120</div><div><div class="name">Zwiebel-Champ.-Schnitzel</div><div class="desc">frische Champ., frische Zwiebeln</div></div><div class="price">15,00 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRILL -->
+  <section class="section" id="grill">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Grillspezialitäten</h2>
+        <div class="sub">wie auf der Karte</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="115 pfeffersteak pommes salat 16,50"><div class="nr">115</div><div class="name">Pfeffersteak</div><div class="price">16,50 €</div></div>
+        <div class="item" data-text="116 hawaiisteak pommes salat 16,50"><div class="nr">116</div><div class="name">Hawaiisteak</div><div class="price">16,50 €</div></div>
+        <div class="item" data-text="60 steakteller pommes salat kräuterbutter 14,90"><div class="nr">60</div><div><div class="name">Steakteller</div><div class="desc">Pommes, Salat, Kräuterbutter</div></div><div class="price">14,90 €</div></div>
+        <div class="item" data-text="61 zwiebelsteakteller pommes salat 16,50"><div class="nr">61</div><div><div class="name">Zwiebelsteakteller</div><div class="desc">Pommes, Salat</div></div><div class="price">16,50 €</div></div>
+        <div class="item" data-text="62 grillteller klein 1 steak 2 cevapcici dönerfleisch pommes salat 15,50"><div class="nr">62</div><div><div class="name">Grillteller, klein</div><div class="desc">1 Steak, 2 Cevapcici, Dönerfleisch, Pommes, Salat</div></div><div class="price">15,50 €</div></div>
+        <div class="item" data-text="63 grillteller groß 1 steak 2 cevapcici 2 speck 2 grillwürste dönerfleisch pommes salat 17,90"><div class="nr">63</div><div><div class="name">Grillteller, groß</div><div class="desc">1 Steak, 2 Cevapcici, 2 Speck, 2 Grillwürste, Dönerfleisch, Pommes, Salat</div></div><div class="price">17,90 €</div></div>
+      </div>
+
+      <div class="note">
+        Auf dem Foto ist rechts noch mehr Text (weitere Grill-Positionen). Wenn du den rechten Teil nochmal komplett fotografierst, ergänze ich alles.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHÜLER -->
+  <section class="section" id="schueler">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Schüler-Menüs</h2>
+        <div class="sub">Pommes u. Getränke</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="66 hamburger menü pommes getränk 8,00"><div class="nr">66</div><div class="name">Hamburger</div><div class="price">8,00 €</div></div>
+        <div class="item" data-text="67 chickenburger menü pommes getränk 8,00"><div class="nr">67</div><div class="name">Chickenburger</div><div class="price">8,00 €</div></div>
+        <div class="item" data-text="68 döner burger menü pommes getränk 8,00"><div class="nr">68</div><div class="name">Döner Burger</div><div class="price">8,00 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SNACKS -->
+  <section class="section" id="snacks">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Snacks</h2>
+        <div class="sub">wie auf der Karte</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="21 baklava 1,00"><div class="nr">21</div><div class="name">Baklava</div><div class="price">1,00 €</div></div>
+        <div class="item" data-text="71 bratrolle 3,50"><div class="nr">71</div><div class="name">Bratrolle</div><div class="price">3,50 €</div></div>
+        <div class="item" data-text="72 bratrolle spezial 4,00"><div class="nr">72</div><div class="name">Bratrolle Spezial</div><div class="price">4,00 €</div></div>
+        <div class="item" data-text="73 chicken nuggets 6 st 4,50"><div class="nr">73</div><div class="name">Chicken Nuggets</div><div class="desc">6 St.</div></div><div class="price">4,50 €</div></div>
+
+        <div class="item" data-text="78 bratwurst 3,00"><div class="nr">78</div><div class="name">Bratwurst</div><div class="price">3,00 €</div></div>
+        <div class="item" data-text="79 currywurst 4,00"><div class="nr">79</div><div class="name">Currywurst</div><div class="price">4,00 €</div></div>
+        <div class="item" data-text="80 zigeunerwurst 4,50"><div class="nr">80</div><div class="name">Zigeunerwurst</div><div class="price">4,50 €</div></div>
+        <div class="item" data-text="81 jägerwurst 4,50"><div class="nr">81</div><div class="name">Jägerwurst</div><div class="price">4,50 €</div></div>
+
+        <div class="item" data-text="83 big burger 5,00"><div class="nr">83</div><div class="name">Big Burger</div><div class="price">5,00 €</div></div>
+        <div class="item" data-text="84 big cheeseburger 5,20"><div class="nr">84</div><div class="name">Big Cheeseburger</div><div class="price">5,20 €</div></div>
+        <div class="item" data-text="85 hawaii burger ananas käse 5,20"><div class="nr">85</div><div class="name">Hawaii Burger</div><div class="desc">Ananas, Käse</div></div><div class="price">5,20 €</div></div>
+        <div class="item" data-text="86 chicken burger 5,00"><div class="nr">86</div><div class="name">Chicken Burger</div><div class="price">5,00 €</div></div>
+        <div class="item" data-text="114 dönerburger 5,20"><div class="nr">114</div><div class="name">Dönerburger</div><div class="price">5,20 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUDELN -->
+  <section class="section" id="nudeln">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Nudelspezialitäten</h2>
+        <div class="sub">(Alle Nudelspezialitäten mit Käse überbacken)</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="87 spaghetti al pomodore tomatensauce 8,00"><div class="nr">87</div><div class="name">Spaghetti al pomodore</div><div class="desc">m. Tomatensauce</div></div><div class="price">8,00 €</div></div>
+        <div class="item" data-text="88 spaghetti bolognese hackfleischsauce 9,40"><div class="nr">88</div><div class="name">Spaghetti Bolognese</div><div class="desc">Hackfleischsauce</div></div><div class="price">9,40 €</div></div>
+        <div class="item" data-text="89 spaghetti al tonno thunfisch tomatensauce zwiebeln 10,40"><div class="nr">89</div><div class="name">Spaghetti al Tonno</div><div class="desc">Thunfisch, Tomatensauce, Zwiebeln</div></div><div class="price">10,40 €</div></div>
+        <div class="item" data-text="90 tortellini bolognese käse überbacken 10,40"><div class="nr">90</div><div class="name">Tortellini</div><div class="desc">mit Bolognese u. Käse überbacken</div></div><div class="price">10,40 €</div></div>
+        <div class="item" data-text="92 gemischte nudeln mit dönnerfleisch 11,40"><div class="nr">92</div><div class="name">Gemischte Nudeln</div><div class="desc">mit Dönerfleisch</div></div><div class="price">11,40 €</div></div>
+        <div class="item" data-text="209 maccaroni gelo hähnchenbrustfilet knoblauch zwiebeln sahnesoße 11,00"><div class="nr">209</div><div class="name">Maccaroni Gelo</div><div class="desc">Hähnchenbrustfilet, Knoblauch, Zwiebeln, Sahnesoße</div></div><div class="price">11,00 €</div></div>
+        <div class="item" data-text="210 spaghetti lona schinken-sahne-sauce 9,40"><div class="nr">210</div><div class="name">Spaghetti Lona</div><div class="desc">Schinken-Sahne-Sauce</div></div><div class="price">9,40 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEILAGEN -->
+  <section class="section" id="beilagen">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Beilagen</h2>
+        <div class="sub">wie auf der Karte</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="94 pommes klein 3,50 mittel 4,00 groß 4,50">
+          <div class="nr">94</div>
+          <div><div class="name">Pommes</div><div class="desc">klein / mittel / groß</div></div>
+          <div class="priceTwo"><div>3,50 €</div><span>klein</span><div>4,00 €</div><span>mittel</span><div>4,50 €</div><span>groß</span></div>
+        </div>
+
+        <div class="item" data-text="95 1 portion reis 4,50"><div class="nr">95</div><div class="name">1 Portion Reis</div><div class="price">4,50 €</div></div>
+        <div class="item" data-text="97 kartoffelkroketten 4,50"><div class="nr">97</div><div class="name">Kartoffelkroketten</div><div class="price">4,50 €</div></div>
+        <div class="item" data-text="113 pizzabrötchen 6 st 4,50"><div class="nr">113</div><div class="name">Pizzabrötchen</div><div class="desc">6 St.</div></div><div class="price">4,50 €</div></div>
+        <div class="item" data-text="300 gefüllte pizzabrötchen 2 zutaten nach wahl 7,40"><div class="nr">300</div><div class="name">gefüllte Pizzabrötchen</div><div class="desc">2 Zutaten nach Wahl</div></div><div class="price">7,40 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAUCEN -->
+  <section class="section" id="saucen">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Saucen</h2>
+        <div class="sub">wie auf der Karte</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="98 mayonnaise 0,90"><div class="nr">98</div><div class="name">Mayonnaise</div><div class="price">0,90 €</div></div>
+        <div class="item" data-text="99 currysauce 0,90"><div class="nr">99</div><div class="name">Currysauce</div><div class="price">0,90 €</div></div>
+        <div class="item" data-text="100 zigeunersauce 2,80"><div class="nr">100</div><div class="name">Zigeunersauce</div><div class="price">2,80 €</div></div>
+        <div class="item" data-text="101 jägersauce 2,80"><div class="nr">101</div><div class="name">Jägersauce</div><div class="price">2,80 €</div></div>
+        <div class="item" data-text="102 spezialsauce für pommes 2,80"><div class="nr">102</div><div class="name">Spezialsauce für Pommes</div><div class="price">2,80 €</div></div>
+        <div class="item" data-text="104 sauce hollandaise oder bernaise 4,50"><div class="nr">104</div><div class="name">Sauce Hollandaise oder Bernaise</div><div class="price">4,50 €</div></div>
+        <div class="item" data-text="106 tsatsiki 3,00"><div class="nr">106</div><div class="name">Tsatsiki</div><div class="price">3,00 €</div></div>
+        <div class="item" data-text="117 pfefferrahmsauce 3,00"><div class="nr">117</div><div class="name">Pfefferrahmsauce</div><div class="price">3,00 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALATE -->
+  <section class="section" id="salate">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Salate</h2>
+        <div class="sub">(Alle Salate mit Joghurt Dressing oder Essig/Öl)</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="107 salat mista gurken zwiebeln paprika grüner salat tomaten 9,00">
+          <div class="nr">107</div>
+          <div><div class="name">Salat Mista</div><div class="desc">Gurken, Zwiebeln, Paprika, Grüner Salat, Tomaten</div></div>
+          <div class="price">9,00 €</div>
+        </div>
+
+        <div class="item" data-text="108 salat italia gurken käse schinken zwiebeln paprika grüner salat thunfisch 10,50">
+          <div class="nr">108</div>
+          <div><div class="name">Salat Italia</div><div class="desc">Gurken, Käse, Schinken, Zwiebeln, Paprika, Grüner Salat, Thunf.</div></div>
+          <div class="price">10,50 €</div>
+        </div>
+
+        <div class="item" data-text="110 salat hawaii mais käse ananas zwiebeln paprika grüner salat 11,00">
+          <div class="nr">110</div>
+          <div><div class="name">Salat Hawaii</div><div class="desc">Mais, Käse, Ananas, Zwiebeln, Paprika, Grüner Salat</div></div>
+          <div class="price">11,00 €</div>
+        </div>
+
+        <div class="item" data-text="111 salat gourmet mais käse schinken zwiebeln paprika grüner salat 11,00">
+          <div class="nr">111</div>
+          <div><div class="name">Salat Gourmet</div><div class="desc">Mais, Käse, Schinken, Zwiebeln, Paprika, Grüner Salat</div></div>
+          <div class="price">11,00 €</div>
+        </div>
+
+        <div class="item" data-text="112 salat herren bauernsalat tomaten gurken oliven schafskäse 10,50">
+          <div class="nr">112</div>
+          <div><div class="name">Salat Herren (Bauernsalat)</div><div class="desc">Tomaten, Gurken, Oliven, Schafskäse</div></div>
+          <div class="price">10,50 €</div>
+        </div>
+
+        <div class="item" data-text="207 salat luigi gemischter salat mit hähnchenbrustfilet 11,50">
+          <div class="nr">207</div>
+          <div><div class="name">Salat Luigi</div><div class="desc">gemischter Salat mit Hähnchenbrustfilet</div></div>
+          <div class="price">11,50 €</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GETRÄNKE -->
+  <section class="section" id="getraenke">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Getränke</h2>
+        <div class="sub">(Dosen außerhalb zzgl. Pfand)</div>
+      </div>
+
+      <div class="grid">
+        <div class="item" data-text="coca cola fanta sprite 1,0l 3,50 dose 2,00">
+          <div class="nr">🥤</div>
+          <div><div class="name">Coca-Cola / Fanta / Sprite</div><div class="desc">1,0 l (nur außer Haus) / Dose</div></div>
+          <div class="priceTwo"><div>3,50 €</div><span>1,0 l</span><div>2,00 €</div><span>Dose</span></div>
+        </div>
+
+        <div class="item" data-text="coca cola fanta sprite zzgl pfand 0,25l 2,00">
+          <div class="nr">🥤</div>
+          <div><div class="name">Coca-Cola / Fanta / Sprite (zzgl. Pfand)</div><div class="desc">0,25 l</div></div>
+          <div class="price">2,00 €</div>
+        </div>
+
+        <div class="item" data-text="mineralwasser gerolsteiner 0,2l 2,50"><div class="nr">💧</div><div class="name">Mineralwasser Gerolsteiner</div><div class="desc">0,2 l</div></div><div class="price">2,50 €</div></div>
+        <div class="item" data-text="red bull 0,2l 3,00"><div class="nr">⚡</div><div class="name">Red Bull</div><div class="desc">0,2 l</div></div><div class="price">3,00 €</div></div>
+        <div class="item" data-text="flasche bier 0,5l 2,50"><div class="nr">🍺</div><div class="name">Flasche Bier</div><div class="desc">0,5 l</div></div><div class="price">2,50 €</div></div>
+        <div class="item" data-text="fassbrause 0,25l 2,00"><div class="nr">🫧</div><div class="name">Fassbrause</div><div class="desc">0,25 l</div></div><div class="price">2,00 €</div></div>
+        <div class="item" data-text="ayran 0,3l 2,00"><div class="nr">🥛</div><div class="name">Ayran</div><div class="desc">0,3 l</div></div><div class="price">2,00 €</div></div>
+        <div class="item" data-text="kaffee 0,05l 2,00"><div class="nr">☕</div><div class="name">Kaffee</div><div class="desc">0,05 l</div></div><div class="price">2,00 €</div></div>
+        <div class="item" data-text="espresso 0,05l 2,00"><div class="nr">☕</div><div class="name">Espresso</div><div class="desc">0,05 l</div></div><div class="price">2,00 €</div></div>
+        <div class="item" data-text="cappuccino 0,3l 2,30"><div class="nr">☕</div><div class="name">Cappuccino</div><div class="desc">0,3 l</div></div><div class="price">2,30 €</div></div>
+        <div class="item" data-text="latte macchiato 0,3l 2,30"><div class="nr">☕</div><div class="name">Latte Macchiato</div><div class="desc">0,3 l</div></div><div class="price">2,30 €</div></div>
+        <div class="item" data-text="tee alle arten 0,3l 2,00"><div class="nr">🍵</div><div class="name">Tee (aller Arten)</div><div class="desc">0,3 l</div></div><div class="price">2,00 €</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section" id="kontakt">
+    <div class="wrap">
+      <div class="h2">
+        <h2>Kontakt & Lieferung</h2>
+        <div class="sub">Alles direkt anklickbar</div>
+      </div>
+
+      <div class="contactGrid">
+        <div class="contactCard">
+          <div class="kv">Adresse</div>
+          <div class="big">Stotzheimer Straße 46, 53881 Euskirchen</div>
+
+          <div style="height:10px"></div>
+
+          <div class="kv">Telefon</div>
+          <div class="big"><a href="tel:022517849883" style="text-decoration:none;color:var(--brand);">02251 / 784 9883</a></div>
+
+          <div style="height:10px"></div>
+
+          <div class="kv">WhatsApp</div>
+          <div class="big"><a href="https://wa.me/4915739312405" style="text-decoration:none;color:var(--good);">+49 1573 9312405</a></div>
+
+          <div style="height:12px"></div>
+
+          <div class="kv">Öffnungszeiten</div>
+          <div class="big" style="color:var(--text);font-weight:600">
+            Dienstag – Donnerstag: 11:00 – 21:00<br/>
+            Freitag – Samstag: 11:00 – 22:00<br/>
+            Sonntag & Feiertag: 12:00 – 21:00<br/>
+            <b>Montag: Ruhetag</b>
+          </div>
+
+          <iframe
+            src="https://maps.google.com/maps?q=Stotzheimer%20Stra%C3%9Fe%2046%2053881%20Euskirchen&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="contactCard">
+          <div class="kv">Mindestbestellwert</div>
+          <div class="big" style="font-weight:600; color:var(--text); line-height:1.7">
+            <b>Stotzheim:</b> ab 10,00 €<br/>
+            <b>Billig, Flamersheim, Kirchheim, Kuchenheim, Kreuzweingarten, Palmersheim, Rheder, Roitzheim, Arloff, Kirspenich:</b> ab 13,00 €<br/>
+            <b>Euskirchen:</b> ab 25,00 €
+          </div>
+
+          <div class="note" style="margin-top:14px">
+            
+          </div>
+
+          <div class="note" style="margin-top:10px">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © <span id="y"></span> Welt Grill Stotzheim • Stotzheimer Straße 46 • 53881 Euskirchen
+    </div>
+  </footer>
+
+  <div class="fixedBtns">
+    <a class="float call" href="tel:022517849883">📞 <div><div>Anrufen</div><small>02251 / 784 9883</small></div></a>
+    <a class="float wa" href="https://wa.me/4915739312405">💬 <div><div>WhatsApp</div><small>+49 1573 9312405</small></div></a>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Search filter
+    const q = document.getElementById('q');
+    const items = Array.from(document.querySelectorAll('.item'));
+
+    function norm(s){ return (s||'').toLowerCase().trim(); }
+
+    q.addEventListener('input', () => {
+      const term = norm(q.value);
+      items.forEach(el => {
+        const hay = norm(el.getAttribute('data-text'));
+        el.style.display = hay.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
